@@ -674,7 +674,7 @@ el("text",{x:760,y:1832,class:"lbl sm","text-anchor":"middle","data-up":"1",tran
 const TRAPS=[
  {id:"start",n:1,x:300,y:1030,jp:"発進・停車",title:"Start and finish at 発着点",courses:"1 2 3",
   why:"The first 10 seconds set the tone. Forgetting the shoulder check when pulling away, or stopping far from the curb at the end, costs points on every course.",
-  how:["<b>Official sheet:</b> before moving off, adjust seat and mirrors and fasten the seat belt.","<b>Official sheet:</b> to pull away, put on the right turn signal, then look with your own eyes around the car and over your right shoulder.","All courses start under the roof facing east. Courses 1 and 3 swing right round the east end of the island into the lane beside it, heading west, then turn left down the west road. They finish back under the roof: west along that lane, round the west end, in facing east. Course 2 also finishes under the roof: from the west road it turns left straight in, facing east. Course 2 turns right (south) as soon as it leaves the roof. Indicate early for each turn.","<b>Official sheet:</b> at the finish, left turn signal, pull in as close as possible to the left roadside line, and stop with the front of the car level with the pole ahead.","<b>Official sheet:</b> to get out: parking brake, P, engine off, check behind, then open the door. The test isn't over until you're out of the car."]},
+  how:["<b>Official sheet:</b> before moving off, adjust seat and mirrors and fasten the seat belt.","<b>Official sheet:</b> to pull away, put on the right turn signal, then look with your own eyes around the car and over your right shoulder.","Courses 1 and 3 start in the lane beside the start building, facing west: pull straight out and turn left down the west road. They finish in the same lane, coming in from the east and stopping facing west where they started. Course 2 starts under the roof facing east and finishes there: from the west road it turns left straight in, facing east. Course 2 turns right (south) as soon as it leaves the roof. Indicate early for each turn.","<b>Official sheet:</b> at the finish, left turn signal, pull in as close as possible to the left roadside line, and stop with the front of the car level with the pole ahead.","<b>Official sheet:</b> to get out: parking brake, P, engine off, check behind, then open the door. The test isn't over until you're out of the car."]},
  {id:"crank",n:2,x:660,y:1365,jp:"屈折（クランク）",title:"The crank",courses:"1 2 3",
   why:"What it is: a very narrow lane that zig-zags through two tight 90° bends, like a Z or a crankshaft. Its official name is 屈折 (kussetsu); everyone calls it クランク (kuranku). It tests whether you can steer through tight corners at walking pace without the wheels touching the curb. Wheels on the curb (脱輪) or touching a pole is a heavy deduction, and a big one ends the test.",
   how:["You enter from the central road with a left turn. Do your full left-turn routine before entering.","Let the automatic creep you through, controlling speed with the brake only. No accelerator. Look where you want the car to go, not at the curb.","Keep the car near the outer edge before each bend so the rear wheel clears the inside corner.","<b>Official sheet:</b> one reversal (切り返し) per narrow section is free; the 2nd costs 5, the 3rd 10, and a 4th stops the test.","<b>Official sheet:</b> if a wheel mounts the curb or drops off, stop immediately and get back on the course.","There is usually a stop line at the exit. Full stop, check both ways, then turn left."]},
@@ -722,11 +722,11 @@ const S_CURVE=[[1225,578],[915,578],[880,590],[850,620],[810,626],[810,665]];
 const CR=[[740,1400],[615,1400],[615,1330],[495,1330]];
 // colors: [fromVertex, toVertex, cssVar, dashed] — copied from the printed sheets
 const COURSES={
-1:{pts:[[330,1105],[455,1105],[488,1112],[500,1132],[485,1150],[240,1150],[240,1790],[305,1790],[740,1790],...CR,[495,1790],[985,1790],[985,1150],[740,1150],[740,665],[1225,665],...S_CURVE,[1270,665],[1270,1790],[740,1790],[740,1150],[270,1150],[250,1128],[268,1105],[352,1105]],
-  colors:[[0,7,"--c1",true],[7,12,"--c1",false],[12,24,"--c2",false],[24,99,"--c3",false]],
+1:{pts:[[330,1150],[240,1150],[240,1790],[305,1790],[740,1790],...CR,[495,1790],[985,1790],[985,1150],[740,1150],[740,665],[1225,665],...S_CURVE,[1270,665],[1270,1790],[740,1790],[740,1150],[330,1150]],
+  colors:[[0,4,"--c1",true],[4,9,"--c1",false],[9,21,"--c2",false],[21,99,"--c3",false]],
   names:["red (dotted = test ride, not judged; then solid)","blue","green"],namesJa:["赤（点線＝試走・採点なし、その後実線）","青","緑"],
   steps:[
-   [330,1105,"S","Start under the roof facing <b>east</b>. Pull out, swing right round the east end of the island and head <b>west</b> in the lane beside it. <b>Dotted line = test ride, not judged</b>: get a feel for the brakes and steering.","start"],
+   [330,1150,"S","Start in the lane beside the start building, facing <b>west</b>. Pull straight out. <b>Dotted line = test ride, not judged</b>: get a feel for the brakes and steering.","start"],
    [240,1150,"L","At the end of the start lane, turn left onto the west outer road (south)."],
    [240,1790,"S","Follow the bottom-left bend onto the bottom road, heading east. Stay in the left lane. Just after the bend the test ride ends and <b>judging starts</b>."],
    [740,1790,"L","Turn left onto the central road (north)."],
@@ -748,7 +748,7 @@ const COURSES={
    [1270,1790,"S","Brake early. Follow the bend onto the bottom road (west)."],
    [740,1790,"R","Turn right onto the central road (north).","rturn"],
    [740,1235,"S","Traffic lights. Straight on.","signal"],
-   [740,1150,"L","Turn left (west) along the lane beside the start building, round its west end and in under the roof facing <b>east</b>. Stop with the front level with the pole.","start"]
+   [740,1150,"L","Turn left (west) into the lane beside the start building. Stop there facing <b>west</b>, at the spot you started from, with the front level with the pole.","start"]
   ]},
 2:{pts:[[330,1105],[455,1105],[488,1112],[495,1135],[495,1790],[985,1790],[985,665],[1225,665],...S_CURVE,[1270,665],[1270,1790],[740,1790],...CR,[495,1490],[740,1490],[740,665],[240,665],[240,1105],[352,1105]],
   colors:[[0,13,"--c2o",false],[13,22,"--c2b",false],[22,99,"--c2g",false]],
@@ -778,11 +778,11 @@ const COURSES={
    [240,665,"L","Turn left onto the west outer road (south), into the left lane."],
    [240,1105,"L","Turn left off the west road straight in under the roof, facing <b>east</b>. Stop with the front level with the pole.","start"]
   ]},
-3:{pts:[[330,1105],[455,1105],[488,1112],[500,1132],[485,1150],[240,1150],[240,1790],[305,1790],[740,1790],...CR,[495,1790],[985,1790],[985,665],[1225,665],...S_CURVE,[1270,665],[1270,1790],[740,1790],[740,665],[495,665],[495,1150],[270,1150],[250,1128],[268,1105],[352,1105]],
-  colors:[[0,7,"--c1",true],[7,12,"--c1",false],[12,22,"--c2",false],[22,99,"--c3",false]],
+3:{pts:[[330,1150],[240,1150],[240,1790],[305,1790],[740,1790],...CR,[495,1790],[985,1790],[985,665],[1225,665],...S_CURVE,[1270,665],[1270,1790],[740,1790],[740,665],[495,665],[495,1150],[330,1150]],
+  colors:[[0,4,"--c1",true],[4,9,"--c1",false],[9,19,"--c2",false],[19,99,"--c3",false]],
   names:["red (dotted = test ride, not judged; then solid)","blue","green"],namesJa:["赤（点線＝試走・採点なし、その後実線）","青","緑"],
   steps:[
-   [330,1105,"S","Start under the roof facing <b>east</b>. Pull out, swing right round the east end of the island and head <b>west</b> in the lane beside it. <b>Dotted line = test ride, not judged</b>: get a feel for the brakes and steering.","start"],
+   [330,1150,"S","Start in the lane beside the start building, facing <b>west</b>. Pull straight out. <b>Dotted line = test ride, not judged</b>: get a feel for the brakes and steering.","start"],
    [240,1150,"L","At the end of the start lane, turn left onto the west outer road (south)."],
    [240,1790,"S","Follow the bottom-left bend onto the bottom road, heading east. Stay in the left lane. Just after the bend the test ride ends and <b>judging starts</b>."],
    [740,1790,"L","Turn left onto the central road (north)."],
@@ -803,7 +803,7 @@ const COURSES={
    [740,880,"S","Crosswalk. Slow down and check.","xwalk1"],
    [740,665,"L","Turn left onto the top road (west)."],
    [495,665,"L","Turn left (south)."],
-   [495,1150,"R","Turn right into the lane beside the start building, round its west end and in under the roof facing <b>east</b>. Stop with the front level with the pole.","start"]
+   [495,1150,"R","Turn right (west) into the lane beside the start building. Stop there facing <b>west</b>, at the spot you started from, with the front level with the pole.","start"]
   ]}
 };
 
@@ -953,7 +953,7 @@ function drawShared(){{const t=document.getElementById("tr-lbl");if(t)t.style.di
    <p>The central road northbound, through the lights (6) and crosswalk 7, is also on every course, but at different moments.</p>
    <h3>What changes</h3>
    <p><b>Course 1</b></p>
-   <ul><li>Start under the roof, swing round to head west, down the west road, crank first.</li><li>After the hill: first left (west), then right up the central road to the top road.</li><li>After the right turn (9): straight up through the lights, left into the finish.</li></ul>
+   <ul><li>Start in the lane beside the start building facing west, straight out and left down the west road, crank first.</li><li>After the hill: first left (west), then right up the central road to the top road.</li><li>After the right turn (9): straight up through the lights, left into the finish.</li></ul>
    <p><b>Course 2</b></p>
    <ul><li>Start facing east, right turn at once, straight to the bottom road. No crank yet.</li><li>Hill road all the way up to the top road.</li><li>After the right turn (9): crank now, then south, east, north through the lights, round by the top and west roads to finish.</li></ul>
    <p><b>Course 3</b></p>
